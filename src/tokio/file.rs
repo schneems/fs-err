@@ -136,6 +136,7 @@ impl File {
     /// Tries to immediately destructure `File` into a [`fs_err::File`].
     ///
     /// Wrapper for [`tokio::fs::File::try_into_std`].
+    #[allow(clippy::result_large_err)]
     pub fn try_into_std(self) -> Result<crate::File, File> {
         match self.tokio.try_into_std() {
             Ok(f) => Ok(crate::File::from_parts(f, self.path)),
